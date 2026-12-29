@@ -116,6 +116,7 @@ function SignUp() {
               type="password"
               name="password"
               placeholder="Enter password"
+              autoComplete="new-password"
               value={formData.password}
               onChange={handleChange}
               required
@@ -132,6 +133,7 @@ function SignUp() {
               type="password"
               name="confirmPassword"
               placeholder="Confirm password"
+              autoComplete="new-password"
               value={formData.confirmPassword}
               onChange={handleChange}
               required
