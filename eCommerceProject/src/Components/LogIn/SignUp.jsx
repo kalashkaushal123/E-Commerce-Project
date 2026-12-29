@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import BASE_URL from "../../api";
 
 function SignUp() {
     const navigate = useNavigate();
@@ -17,8 +18,6 @@ function SignUp() {
       [e.target.name]: e.target.value
     });
   };
-
-  const BASE_URL = "https://e-commerce-project-7mxb.onrender.com";
 
   const handleSubmit = async (e) => {
     e.preventDefault();

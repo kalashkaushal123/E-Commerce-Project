@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLogin } from "../Context/LoginContext";
+import BASE_URL from "../../api";
 
 function Login() {
   const { login } = useLogin();
@@ -19,7 +20,6 @@ function Login() {
     })
   }
 
-  const BASE_URL = "https://e-commerce-project-7mxb.onrender.com";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
