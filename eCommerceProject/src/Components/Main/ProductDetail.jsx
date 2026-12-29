@@ -11,9 +11,11 @@ function ProductDetail() {
   const {cartItems, setCartItems} = useCart();
   const {likedItems, setLikedItems} = useWishlist();
   const navigate = useNavigate()
+  
+  const BASE_URL = "https://e-commerce-project-7mxb.onrender.com";
 
   useEffect(() => {
-    fetch(`http://127.0.0.1:8000/api/products/${id}`)
+    fetch(`${BASE_URL}/api/products/${id}`)
       .then(res => res.json())
       .then(data => setProduct(data));
   }, [id]);

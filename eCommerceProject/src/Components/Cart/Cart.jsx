@@ -6,17 +6,18 @@ import { useWishlist } from '../Context/WishlistContext'
 import { useLogin } from '../Context/LoginContext' 
  
  function Cart() { 
-  const { cartItems, setCartItems } = useCart() 
-  const { setLikedItems } = useWishlist() 
-  const { token } = useLogin(); 
+    const { cartItems, setCartItems } = useCart() 
+    const { setLikedItems } = useWishlist() 
+    const { token } = useLogin(); 
 
-  console.log("Token:", token);
+    console.log("Token:", token);
 
-  
+    const BASE_URL = "https://e-commerce-project-7mxb.onrender.com";
+
     useEffect(() => {
     if (!token) return;
 
-    fetch("http://127.0.0.1:8000/api/cart/", {
+    fetch(`${BASE_URL}/api/cart/`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -58,7 +59,7 @@ import { useLogin } from '../Context/LoginContext'
 
   const removeItems = async (id) => {
     try {
-      await fetch(`http://127.0.0.1:8000/api/delete-cart/${id}/`, {
+      await fetch(`${BASE_URL}/api/delete-cart/${id}/`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -100,7 +101,7 @@ import { useLogin } from '../Context/LoginContext'
 
   const handleIncrement = async (id, currentQuantity) => {
     try {
-      await fetch(`http://127.0.0.1:8000/api/update-cart/${id}/`, {
+      await fetch(`${BASE_URL}/api/update-cart/${id}/`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -140,7 +141,7 @@ import { useLogin } from '../Context/LoginContext'
     if (currentQuantity <= 1) return;
 
     try {
-      await fetch(`http://127.0.0.1:8000/api/update-cart/${id}/`, {
+      await fetch(`${BASE_URL}/api/update-cart/${id}/`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

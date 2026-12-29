@@ -8,8 +8,10 @@ function Main() {
   const [data, setData] = useState([]);
   const { likedItems, setLikedItems } = useWishlist();
 
+  const BASE_URL = "https://e-commerce-project-7mxb.onrender.com";
+
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/products/")
+    fetch("${BASE_URL}/api/products/")
       .then((response) => response.json())
       .then((result) => setData(result))
       .catch((error) => console.error(error));

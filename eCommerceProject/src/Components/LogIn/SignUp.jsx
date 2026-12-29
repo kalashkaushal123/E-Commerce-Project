@@ -18,6 +18,8 @@ function SignUp() {
     });
   };
 
+  const BASE_URL = "https://e-commerce-project-7mxb.onrender.com";
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -28,7 +30,7 @@ function SignUp() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/auth/register/",
+        `${BASE_URL}/api/auth/register/`,
         {
           method: "POST",
           headers: {
