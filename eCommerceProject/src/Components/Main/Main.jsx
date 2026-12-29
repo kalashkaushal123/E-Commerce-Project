@@ -11,7 +11,7 @@ function Main() {
   const BASE_URL = "https://e-commerce-project-7mxb.onrender.com";
 
   useEffect(() => {
-    fetch("${BASE_URL}/api/products/")
+    fetch(`${BASE_URL}/api/products/`)
       .then((response) => response.json())
       .then((result) => setData(result))
       .catch((error) => console.error(error));
